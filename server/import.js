@@ -1,8 +1,12 @@
-// Reads activities.csv from your Strava export and saves a clean copy for the app.
+// Reads your Strava export and saves clean copies for the app:
+//   data/activities.json  - one entry per activity
+//   data/routes/<id>.json - the GPS route of each activity that has one
 // Usage: npm run import -- "C:\path\to\your\strava\export"
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { parseCsv } from './csv.js';
+import { readFit, readGpx, simplify } from './gps.js';
 
 const MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
 
@@ -24,6 +28,19 @@ function toNumber(text) {
   return Number.isNaN(number) ? null : number;
 }
 
+const round = (number, decimals) => Math.round(number * 10 ** decimals) / 10 ** decimals;
+
+// Read the GPS points from one route file (.fit, .gpx, or either one compressed as .gz)
+function readRouteFile(filePath) {
+  let data = fs.readFileSync(filePath);
+  if (filePath.endsWith('.gz')) data = zlib.gunzipSync(data);
+  const name = filePath.replace(/\.gz$/, '');
+  if (name.endsWith('.fit')) return readFit(data);
+  if (name.endsWith('.gpx')) return readGpx(data.toString('utf8'));
+  return []; // a format we don't read yet
+}
+
+// ---------- 1. Activities ----------
 const exportFolder = process.argv[2];
 if (!exportFolder) {
   console.error('Tell me where your Strava export is, for example:');
@@ -62,15 +79,45 @@ const activities = rows
       maxHeartRate: toNumber(row[col('Max Heart Rate')]),
       calories: toNumber(row[col('Calories')]),
       gpsFile: row[col('Filename')] || null,
+      hasRoute: false,
     };
   })
   .sort((a, b) => b.startTime.localeCompare(a.startTime)); // newest first
 
+// ---------- 2. Routes ----------
 const outputFolder = path.join(import.meta.dirname, 'data');
-fs.mkdirSync(outputFolder, { recursive: true });
+const routesFolder = path.join(outputFolder, 'routes');
+fs.rmSync(routesFolder, { recursive: true, force: true }); // start fresh each import
+fs.mkdirSync(routesFolder, { recursive: true });
+
+const counts = { saved: 0, missingFile: 0, noGps: 0, failed: 0 };
+for (const activity of activities) {
+  if (!activity.gpsFile) continue;
+  const filePath = path.join(exportFolder, activity.gpsFile);
+  if (!fs.existsSync(filePath)) {
+    counts.missingFile++;
+    continue;
+  }
+  try {
+    const points = readRouteFile(filePath);
+    if (points.length < 2) {
+      counts.noGps++; // e.g. a treadmill run: the file exists but has no positions
+      continue;
+    }
+    // Save up to 500 points as [latitude, longitude, elevation] to keep the files small
+    const route = simplify(points).map((p) => [round(p.lat, 6), round(p.lon, 6), p.ele === null ? null : round(p.ele, 1)]);
+    fs.writeFileSync(path.join(routesFolder, `${activity.id}.json`), JSON.stringify({ points: route }));
+    activity.hasRoute = true;
+    counts.saved++;
+  } catch (error) {
+    counts.failed++;
+    console.warn(`Couldn't read ${activity.gpsFile}: ${error.message}`);
+  }
+}
+
 fs.writeFileSync(path.join(outputFolder, 'activities.json'), JSON.stringify(activities, null, 2));
 
-// Print a short summary so you can check it worked
+// ---------- 3. Summary ----------
 const types = {};
 for (const activity of activities) {
   types[activity.type] = (types[activity.type] || 0) + 1;
@@ -78,4 +125,5 @@ for (const activity of activities) {
 console.log(`Imported ${activities.length} activities`);
 console.log(`From ${activities.at(-1).startTime.slice(0, 10)} to ${activities[0].startTime.slice(0, 10)}`);
 console.log('Types:', Object.entries(types).sort((a, b) => b[1] - a[1]).map(([type, count]) => `${type} ${count}`).join(', '));
-console.log('Saved to server/data/activities.json');
+console.log(`Routes: ${counts.saved} saved, ${counts.noGps} without GPS points, ${counts.missingFile} files not found, ${counts.failed} unreadable`);
+console.log('Saved to server/data/');
