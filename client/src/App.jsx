@@ -1,19 +1,57 @@
-import { useEffect, useState } from "react";
+import { useState } from 'react';
+import Header from './components/Header';
+import FilterBar from './components/FilterBar';
+import StatCards from './components/StatCards';
+import { statsByPeriod } from './data/sampleData';
+import './App.css';
+
+const TYPE_NAMES = {
+  all: 'All activities',
+  run: 'Runs',
+  hike: 'Hikes',
+  ride: 'Rides',
+  ski: 'Ski days',
+};
 
 function App() {
-  const [status, setStatus] = useState("Checking server...");
+  const [page, setPage] = useState('Overview');
+  const [period, setPeriod] = useState('year');
+  const [activityType, setActivityType] = useState('all');
 
-  useEffect(() => {
-    fetch("/api/health")
-      .then((res) => res.json())
-      .then((data) => setStatus(`Server says: ${data.status}`))
-      .catch(() => setStatus("Can't reach the server"));
-  }, []);
+  const stats = statsByPeriod[period];
 
   return (
-    <div>
-      <h1>Strava Dashboard</h1>
-      <p>{status}</p>
+    <div className="app">
+      <Header activePage={page} onNavigate={setPage} />
+
+      {page === 'Overview' ? (
+        <main className="overview">
+          <FilterBar
+            period={period}
+            onPeriodChange={setPeriod}
+            activityType={activityType}
+            onTypeChange={setActivityType}
+            range={stats.range}
+          />
+
+          <section className="hero">
+            <div className="hero-text">
+              <p className="eyebrow">
+                {stats.label} · {TYPE_NAMES[activityType]}
+              </p>
+              <h1>Every route, in three dimensions</h1>
+              <p className="lede">Tilt, rotate and fly over every route you've recorded.</p>
+              <StatCards stats={stats} />
+            </div>
+            <div className="hero-map placeholder">The 3D map goes here in a later step</div>
+          </section>
+        </main>
+      ) : (
+        <main className="coming-soon">
+          <h1>{page}</h1>
+          <p>This page comes in a later step.</p>
+        </main>
+      )}
     </div>
   );
 }
