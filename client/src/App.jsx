@@ -2,7 +2,8 @@ import { useState } from 'react';
 import Header from './components/Header';
 import FilterBar from './components/FilterBar';
 import StatCards from './components/StatCards';
-import { statsByPeriod } from './data/sampleData';
+import RouteMap3D from './components/RouteMap3D';
+import { statsByPeriod, sampleRoute } from './data/sampleData';
 import './App.css';
 
 const TYPE_NAMES = {
@@ -43,7 +44,9 @@ function App() {
               <p className="lede">Tilt, rotate and fly over every route you've recorded.</p>
               <StatCards stats={stats} />
             </div>
-            <div className="hero-map placeholder">The 3D map goes here in a later step</div>
+            <div className="hero-map">
+              <RouteMap3D route={sampleRoute} />
+            </div>
           </section>
         </main>
       ) : (

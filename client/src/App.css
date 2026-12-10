@@ -35,7 +35,7 @@
 .eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); }
 .hero h1 { margin: 0; font-family: var(--font-display); font-size: 52px; line-height: 1.02; letter-spacing: -0.03em; }
 .lede { margin: 0; max-width: 420px; font-size: 16px; line-height: 1.55; color: var(--muted); }
-.hero-map { flex: 1.5 1 480px; min-width: 0; height: 440px; border-radius: 24px; background: #0a1222; border: 1px solid rgba(56, 189, 248, 0.18); }
+.hero-map { flex: 1.5 1 480px; min-width: 0; height: 440px; border-radius: 24px; background: #0a1222; border: 1px solid rgba(56, 189, 248, 0.18); overflow: hidden; }
 .placeholder { display: flex; align-items: center; justify-content: center; border-style: dashed; color: var(--muted); font-size: 14px; }
 
 /* ---------- Stat cards ---------- */
@@ -51,3 +51,23 @@
 /* ---------- Placeholder pages ---------- */
 .coming-soon { padding: 80px 0; text-align: center; color: var(--muted); }
 .coming-soon h1 { color: var(--text); font-family: var(--font-display); }
+
+/* ---------- 3D route map ---------- */
+.map3d { position: relative; height: 100%; perspective: 1400px; cursor: grab; touch-action: none; user-select: none; }
+.map3d:active { cursor: grabbing; }
+.map3d-plane { position: absolute; left: 50%; top: 44%; width: min(540px, 92%); aspect-ratio: 3 / 2; border-radius: 18px; background: #0f1b33; border: 1px solid rgba(56, 189, 248, 0.4); box-shadow: 0 70px 70px -30px #000; transition: transform 0.6s ease; }
+.map3d-plane.dragging { transition: none; }
+.map3d-toggle { position: absolute; top: 24px; left: 24px; display: flex; align-items: center; gap: 6px; }
+.map-btn { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.3); background: var(--panel); color: #cbd5e1; font-weight: 600; font-size: 13px; cursor: pointer; }
+.map-btn.active { border-color: var(--sky); background: #0c4a6e; color: #e0f2fe; }
+.map3d-hint { margin-left: 8px; font-size: 12px; color: var(--muted); }
+.map3d-label { position: absolute; top: 24px; right: 24px; padding: 10px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(148, 163, 184, 0.25); }
+.map3d-label-title { font-size: 12px; color: var(--muted); }
+.map3d-label-value { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.map3d-profile { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 20px 8px; background: rgba(7, 11, 22, 0.88); border-top: 1px solid rgba(148, 163, 184, 0.15); }
+.map3d-profile-head { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.map3d-profile-head span:last-child { white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .map3d-hint { display: none; }
+}
