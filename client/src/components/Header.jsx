@@ -7,7 +7,7 @@ function Header({ activePage, onNavigate }) {
         <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
           <path d="M3 28 L13 10 L19 20 L23 14 L31 28 Z" fill="none" stroke="#FC5200" strokeWidth="2.5" strokeLinejoin="round" />
         </svg>
-        <span className="brand-name">Activity Lab</span>
+        <span className="brand-name">Strava Activity</span>
         <span className="badge">Sample data</span>
       </div>
 
