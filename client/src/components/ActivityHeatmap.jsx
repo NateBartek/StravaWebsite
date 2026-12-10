@@ -7,7 +7,9 @@ function busiestWeekday(days) {
   days.forEach((level, index) => {
     totals[index % 7] += level;
   });
-  return WEEKDAYS[totals.indexOf(Math.max(...totals))];
+  const best = Math.max(...totals);
+  if (best === 0) return '–'; // no activity at all, so no busiest day
+  return WEEKDAYS[totals.indexOf(best)];
 }
 
 // Count the most days in a row with any activity

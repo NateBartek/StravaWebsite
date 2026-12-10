@@ -23,14 +23,14 @@ function formatDate(isoDate) {
   return new Date(isoDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-function RecentActivities({ activities }) {
+function RecentActivities({ activities, selectedId, onSelect }) {
   const recent = activities.slice(0, 8);
 
   return (
     <section className="card recent">
       <div className="card-head">
         <h2>Recent activities</h2>
-        <span>{activities.length} total</span>
+        <span>Click one to see it on the map</span>
       </div>
 
       {recent.length === 0 ? (
@@ -49,13 +49,22 @@ function RecentActivities({ activities }) {
             </thead>
             <tbody>
               {recent.map((activity) => (
-                <tr key={activity.id}>
+                <tr
+                  key={activity.id}
+                  className={activity.id === selectedId ? 'selected' : undefined}
+                  onClick={() => onSelect(activity.id)}
+                >
                   <th scope="row">
-                    <span className="activity-name">
-                      <span className="dot" style={{ background: TYPE_COLORS[activity.type] || '#64748b' }} />
-                      {activity.name}
-                    </span>
-                    <span className="activity-type">{activity.type}</span>
+                    <button type="button" className="row-button" aria-pressed={activity.id === selectedId} onClick={() => onSelect(activity.id)}>
+                      <span className="activity-name">
+                        <span className="dot" style={{ background: TYPE_COLORS[activity.type] || '#64748b' }} />
+                        {activity.name}
+                      </span>
+                      <span className="activity-type">
+                        {activity.type}
+                        {activity.hasRoute ? '' : ' · no GPS'}
+                      </span>
+                    </button>
                   </th>
                   <td>{formatDate(activity.startTime)}</td>
                   <td className="num">{activity.distanceKm > 0 ? `${activity.distanceKm.toFixed(1)} km` : '–'}</td>

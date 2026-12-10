@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 
 const TILTED = { x: 58, z: -30 };
 const FLAT = { x: 0, z: 0 };
+const GRID_X = [45, 90, 135, 180, 225, 270, 315, 360, 405, 450, 495];
+const GRID_Y = [45, 90, 135, 180, 225, 270, 315];
 
 // Turn [[x, y], [x, y], ...] into "x,y x,y ..." for an SVG polyline
 function toPoints(coords) {
@@ -21,10 +23,10 @@ function elevationGain(elevations) {
 // Scale the elevations to fit a 400 x 60 box for the profile chart
 function profileCoords(elevations) {
   const min = Math.min(...elevations);
-  const max = Math.max(...elevations);
+  const range = Math.max(...elevations) - min || 1; // "|| 1" keeps a flat route from dividing by zero
   return elevations.map((elevation, i) => {
     const x = (i / (elevations.length - 1)) * 400;
-    const y = 56 - ((elevation - min) / (max - min)) * 48;
+    const y = 56 - ((elevation - min) / range) * 48;
     return [Math.round(x), Math.round(y)];
   });
 }
@@ -40,6 +42,7 @@ function RouteMap3D({ route }) {
   const start = route.points[0];
   const routeLine = toPoints(route.points);
   const profileLine = toPoints(profileCoords(route.elevations));
+  const gain = route.gain ?? elevationGain(route.elevations);
 
   function handlePointerDown(event) {
     if (event.target.closest('button')) return; // let the buttons work normally
@@ -76,20 +79,19 @@ function RouteMap3D({ route }) {
         className={dragging ? 'map3d-plane dragging' : 'map3d-plane'}
         style={{ transform: `translate(-50%, -50%) rotateX(${view.x}deg) rotateZ(${view.z}deg)` }}
       >
-        <svg viewBox="0 0 540 360" width="100%" height="100%" role="img" aria-label={`${route.name} drawn on a terrain map`}>
-          <g fill="none" stroke="rgba(56, 189, 248, 0.28)" strokeWidth="1.2">
-            <ellipse cx="340" cy="150" rx="40" ry="26" />
-            <ellipse cx="330" cy="156" rx="82" ry="55" />
-            <ellipse cx="318" cy="162" rx="128" ry="86" />
-            <ellipse cx="302" cy="170" rx="180" ry="120" />
-            <ellipse cx="285" cy="178" rx="238" ry="158" />
-            <ellipse cx="110" cy="285" rx="52" ry="30" />
-            <ellipse cx="110" cy="285" rx="26" ry="15" />
+        <svg viewBox="0 0 540 360" width="100%" height="100%" role="img" aria-label={`Route of ${route.name}`}>
+          <g stroke="rgba(56, 189, 248, 0.12)" strokeWidth="1">
+            {GRID_X.map((x) => (
+              <line key={`x${x}`} x1={x} y1="0" x2={x} y2="360" />
+            ))}
+            {GRID_Y.map((y) => (
+              <line key={`y${y}`} x1="0" y1={y} x2="540" y2={y} />
+            ))}
           </g>
-          <polyline points={routeLine} fill="none" stroke="rgba(252, 82, 0, 0.35)" strokeWidth="14" strokeLinejoin="round" strokeLinecap="round" />
-          <polyline points={routeLine} fill="none" stroke="#ff7a33" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-          <circle cx={start[0]} cy={start[1]} r="9" fill="#22c55e" stroke="#0f1b33" strokeWidth="3" />
-          <circle cx={summit[0]} cy={summit[1]} r="9" fill="#f8fafc" stroke="#fc5200" strokeWidth="3" />
+          <polyline points={routeLine} fill="none" stroke="rgba(252, 82, 0, 0.35)" strokeWidth="12" strokeLinejoin="round" strokeLinecap="round" />
+          <polyline points={routeLine} fill="none" stroke="#ff7a33" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+          <circle cx={start[0]} cy={start[1]} r="8" fill="#22c55e" stroke="#0f1b33" strokeWidth="3" />
+          <circle cx={summit[0]} cy={summit[1]} r="8" fill="#f8fafc" stroke="#fc5200" strokeWidth="3" />
         </svg>
       </div>
 
@@ -112,7 +114,7 @@ function RouteMap3D({ route }) {
         <div className="map3d-profile-head">
           <span>Elevation profile · {route.name}</span>
           <span>
-            {route.distance} km · +{elevationGain(route.elevations)} m
+            {route.distance} km · +{gain.toLocaleString()} m
           </span>
         </div>
         <svg viewBox="0 0 400 60" preserveAspectRatio="none" width="100%" height="56" aria-hidden="true">
