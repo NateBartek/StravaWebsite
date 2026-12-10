@@ -1,6 +1,6 @@
 const NAV_ITEMS = ['Overview', 'Activities', 'Analytics', 'Assistant'];
 
-function Header({ activePage, onNavigate, activityCount, lastActivity }) {
+function Header({ activePage, onNavigate, activityCount, lastActivity, onImport }) {
   return (
     <header className="header">
       <div className="brand">
@@ -31,7 +31,7 @@ function Header({ activePage, onNavigate, activityCount, lastActivity }) {
           <br />
           <span>{lastActivity}</span>
         </div>
-        <button type="button" className="import-button">
+        <button type="button" className="import-button" onClick={onImport}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 15V4" />
             <path d="M7 9l5-5 5 5" />

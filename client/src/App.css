@@ -135,3 +135,24 @@
 .terrain-map .map3d-toggle, .terrain-map .map3d-profile, .terrain-message { z-index: 3; }
 .terrain-map .maplibregl-ctrl-bottom-left, .terrain-map .maplibregl-ctrl-bottom-right { bottom: 96px; }
 .terrain-message { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 10px; background: rgba(7, 11, 22, 0.88); color: var(--muted); font-size: 14px; }
+
+.terrain-map .map3d-hint { padding: 6px 10px; border-radius: 8px; background: rgba(7, 11, 22, 0.8); color: #cbd5e1; }
+
+/* ---------- Import dialog and welcome screen ---------- */
+.import-dialog { width: min(520px, calc(100vw - 32px)); padding: 28px; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 20px; background: var(--panel); color: var(--text); }
+.import-dialog::backdrop { background: rgba(2, 6, 16, 0.7); }
+.import-dialog h2 { margin: 0 0 16px; font-family: var(--font-display); font-size: 22px; }
+.import-steps { margin: 0 0 20px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; color: #cbd5e1; }
+.import-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.import-choice { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: none; border-radius: 10px; background: var(--accent); color: #1a0800; font: 600 14px var(--font-body); cursor: pointer; }
+.import-choice.secondary { border: 1px solid rgba(148, 163, 184, 0.3); background: transparent; color: var(--text); }
+.import-choice:focus-within { outline: 2px solid var(--sky); outline-offset: 2px; }
+.import-note { margin: 16px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.import-progress p, .import-result p { margin: 0 0 12px; font-size: 14px; color: #cbd5e1; }
+.import-progress progress { width: 100%; height: 10px; accent-color: var(--accent); }
+.import-big { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--text) !important; }
+.import-error { color: #fca5a5 !important; }
+.import-close { display: block; margin: 20px 0 0 auto; min-height: 44px; padding: 0 18px; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 10px; background: transparent; color: var(--text); font: 600 14px var(--font-body); cursor: pointer; }
+.welcome { padding: 120px 0; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.welcome h1 { margin: 0; font-family: var(--font-display); font-size: 40px; }
+.welcome p { margin: 0; color: var(--muted); }
