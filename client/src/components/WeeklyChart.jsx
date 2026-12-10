@@ -1,5 +1,5 @@
 function WeeklyChart({ weeks }) {
-  const max = Math.max(...weeks);
+  const max = Math.max(...weeks, 1); // the 1 avoids dividing by zero when every week is empty
   const thisWeek = weeks[weeks.length - 1];
 
   return (

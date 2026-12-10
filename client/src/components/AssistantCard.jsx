@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const STARTER_MESSAGES = [
-  { from: 'you', text: 'What was my biggest running month this year?' },
-  { from: 'ai', text: 'July: 186 km over 19 runs, 22% more than June. Your longest run was 24.1 km on July 13.' },
+  { from: 'ai', text: 'Hi! Soon you can ask me about your activities, like your biggest month or how your running pace is changing.' },
 ];
 
 function AssistantCard() {

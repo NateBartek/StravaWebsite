@@ -1,6 +1,6 @@
 const NAV_ITEMS = ['Overview', 'Activities', 'Analytics', 'Assistant'];
 
-function Header({ activePage, onNavigate }) {
+function Header({ activePage, onNavigate, activityCount, lastActivity }) {
   return (
     <header className="header">
       <div className="brand">
@@ -8,7 +8,7 @@ function Header({ activePage, onNavigate }) {
           <path d="M3 28 L13 10 L19 20 L23 14 L31 28 Z" fill="none" stroke="#FC5200" strokeWidth="2.5" strokeLinejoin="round" />
         </svg>
         <span className="brand-name">Strava Activity</span>
-        <span className="badge">Sample data</span>
+        <span className="badge">{activityCount} activities</span>
       </div>
 
       <nav className="nav" aria-label="Main">
@@ -27,9 +27,9 @@ function Header({ activePage, onNavigate }) {
 
       <div className="import">
         <div className="import-status">
-          Last import
+          Latest activity
           <br />
-          <span>Strava export · Dec 9</span>
+          <span>{lastActivity}</span>
         </div>
         <button type="button" className="import-button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

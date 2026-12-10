@@ -26,7 +26,7 @@
 .period.active { background: #1e293b; color: #f8fafc; }
 .type-chip { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 999px; background: transparent; color: #cbd5e1; font-weight: 600; font-size: 13px; cursor: pointer; }
 .type-chip.active { border-color: var(--sky); background: #0c2a44; color: #e0f2fe; }
-.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
 .range { padding: 0 10px; font-size: 13px; color: var(--muted); }
 
 /* ---------- Hero ---------- */
@@ -96,7 +96,7 @@
 
 /* Assistant */
 .assistant { gap: 12px; }
-.messages { display: flex; flex-direction: column; gap: 10px; max-height: 180px; overflow-y: auto; }
+.messages { display: flex; flex-direction: column; gap: 10px; max-height: 180px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #334155 transparent; }
 .bubble { max-width: 88%; padding: 10px 14px; font-size: 14px; line-height: 1.45; }
 .bubble.you { align-self: flex-end; background: #1e293b; border-radius: 14px 14px 4px 14px; }
 .bubble.ai { align-self: flex-start; background: #0c2a44; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px 14px 14px 4px; }
@@ -105,3 +105,18 @@
 .ask input:focus { outline: 2px solid var(--sky); outline-offset: 1px; border-color: transparent; }
 .ask button { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 10px; background: var(--sky); color: #04121f; cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Recent activities ---------- */
+.recent { flex: none; }
+.table-scroll { overflow-x: auto; }
+.activity-table { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.activity-table th, .activity-table td { padding: 12px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+.activity-table thead th { color: var(--muted); font-weight: 500; font-size: 13px; }
+.activity-table tbody tr:last-child th, .activity-table tbody tr:last-child td { border-bottom: none; }
+.activity-table tbody tr:hover { background: rgba(148, 163, 184, 0.06); }
+.activity-table td { color: #cbd5e1; }
+.activity-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.activity-name { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); }
+.activity-type { display: block; margin: 2px 0 0 16px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.empty { margin: 0; color: var(--muted); font-size: 14px; }
+.status-message { padding: 80px 0; text-align: center; color: var(--muted); }
