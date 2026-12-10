@@ -1,14 +1,21 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [status, setStatus] = useState("Checking server...");
 
-  // test
-  
+  useEffect(() => {
+    fetch("/api/health")
+      .then((res) => res.json())
+      .then((data) => setStatus(`Server says: ${data.status}`))
+      .catch(() => setStatus("Can't reach the server"));
+  }, []);
+
+  return (
+    <div>
+      <h1>Strava Dashboard</h1>
+      <p>{status}</p>
+    </div>
+  );
 }
 
-export default App
+export default App;
