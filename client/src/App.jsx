@@ -3,7 +3,10 @@ import Header from './components/Header';
 import FilterBar from './components/FilterBar';
 import StatCards from './components/StatCards';
 import RouteMap3D from './components/RouteMap3D';
-import { statsByPeriod, sampleRoute } from './data/sampleData';
+import WeeklyChart from './components/WeeklyChart';
+import ActivityHeatmap from './components/ActivityHeatmap';
+import AssistantCard from './components/AssistantCard';
+import { statsByPeriod, sampleRoute, weeklyDistance, dailyActivity } from './data/sampleData';
 import './App.css';
 
 const TYPE_NAMES = {
@@ -47,6 +50,12 @@ function App() {
             <div className="hero-map">
               <RouteMap3D route={sampleRoute} />
             </div>
+          </section>
+
+          <section className="card-row">
+            <WeeklyChart weeks={weeklyDistance} />
+            <ActivityHeatmap days={dailyActivity} />
+            <AssistantCard />
           </section>
         </main>
       ) : (
